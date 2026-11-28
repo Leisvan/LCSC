@@ -506,6 +506,7 @@
                                            Text="metabolism" />
                             </Button.Content>
                         </Button>
+
                     </StackPanel>
                 </Grid>
                 <ListView Grid.Row="1"

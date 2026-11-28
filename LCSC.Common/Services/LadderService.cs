@@ -102,9 +102,11 @@ namespace LCSC.Core.Services
                 try
                 {
                     season = JsonConvert.DeserializeObject<Season>(loadedCacheData);
-                    if (season != null && (season.LastUpdated + SeasonCacheTimeout) > DateTime.Now)
+                    if (season != null
+                        && season.PulseSeasonId != 0
+                        && (season.LastUpdated + SeasonCacheTimeout) > DateTime.UtcNow)
                     {
-                        return _seasonId = season.BattlenetId;
+                        return _seasonId = season.PulseSeasonId;
                     }
                 }
                 catch (Exception)
@@ -114,7 +116,7 @@ namespace LCSC.Core.Services
 
             //Retrieve API data:
             var seasons = await _pulseHttpService.GetSeasonsDataAsync();
-            var currentSeason = seasons?.OrderByDescending(season => season.BattlenetId)
+            var currentSeason = seasons?.OrderByDescending(season => season.PulseSeasonId)
                     .FirstOrDefault();
             if (currentSeason != null)
             {
@@ -127,12 +129,12 @@ namespace LCSC.Core.Services
                 catch (Exception)
                 {
                 }
-                return _seasonId = currentSeason.BattlenetId;
+                return _seasonId = currentSeason.PulseSeasonId;
             }
             //If we are still here, there's a cached season and it hasn't ended, we use that
-            if (season != null && season.End > DateTimeOffset.Now)
+            if (season != null && season.PulseSeasonId != 0 && season.End > DateTimeOffset.Now)
             {
-                return season.BattlenetId;
+                return season.PulseSeasonId;
             }
             return 0;
         }

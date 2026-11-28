@@ -48,6 +48,8 @@
         <TextBlock Grid.Row="1"
                    Margin="24,8"
                    HorizontalAlignment="Right"
+                   VerticalAlignment="Top"
+                   IsHitTestVisible="False"
                    Opacity=".6"
                    Text="{x:Bind ViewModel.AppVersionNotification, Mode=OneWay}" />
     </Grid>
